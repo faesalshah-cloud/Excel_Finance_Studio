@@ -45,3 +45,39 @@ These prototypes use generic synthetic placeholder series. They are **not yet re
 ## Release decision
 
 **Do not certify or publish the current prototype workbooks as source-reconciled deliverables.** The next release must be generated from the repositories' actual output CSVs or faithfully reproduced source formulas, followed by model-by-model numeric reconciliation and regression tests. The existing model repositories and source logic should remain unchanged unless a separately reviewed defect is found.
+
+
+## Follow-on validation: Education model workbook
+
+**Workbook:** `01_Education_Source_Reconciled.xlsx` (generated as a downloadable working artifact; not yet committed as a binary to this repository).
+
+The Education case in `Financial_Modelling` was selected as the first source-specific implementation because its source assumptions, forecast engine, DCF logic and unit tests are available and clearly documented.
+
+### Source mapping
+
+- `Financial_Modelling/assumptions.py`: eight annual periods FY24–FY31 and operating/financial drivers; INR lakh.
+- `Financial_Modelling/financial_model.py`: integrated P&L, balance sheet, cash flow and FCFF forecast; base, upside and downside scenarios.
+- `Financial_Modelling/valuation.py`: FY26 year-end DCF and 5×5 WACC / terminal-growth sensitivity.
+- `Financial_Modelling/main.py`: scenario loop and source CSV export definitions.
+- `Financial_Modelling/test_model.py`: balance sheet, cash roll-forward, scenario ordering and DCF behaviour tests.
+
+### Workbook contents
+
+Eight sheets: Executive Dashboard, Base, Upside, Downside, Assumptions, DCF Valuation, Reconciliation and Read Me. The three scenario tabs reproduce the source model's eight annual periods and reported line items. DCF sensitivity uses the source grid (WACC 11%–15%; terminal growth 2%–6%).
+
+### Validation performed
+
+- Reproduced the Education model's published forecast logic and driver assumptions.
+- Checked 24 balance-sheet identities across three scenarios and eight years: all passed within 1e-8.
+- Checked 24 cash roll-forward identities across three scenarios and eight years: all passed within 1e-8.
+- Confirmed the three scenario outputs, DCF outputs and all 25 sensitivity points are populated.
+- FY31 revenue (INR lakh): Base 7,263.22; Upside 8,229.22; Downside 5,988.52.
+- Base DCF enterprise value: INR 13,951.93 lakh; equity value: INR 14,825.57 lakh.
+
+### Qualification
+
+This is a source-logic-reproduced workbook, not an independently CSV-to-Excel reconciled release. The source repository's generated CSV outputs were not available in the reviewed file set for a direct row-by-row comparison. The workbook and this audit therefore do not claim independent CSV parity or investment-grade certification. The underlying model remains synthetic and retains the limitations documented in the source README.
+
+### Next implementation sequence
+
+Complete the remaining 11 Financial_Modelling sector cases using their native source outputs and unit conventions; then repeat the same source mapping, control checks and limitation review for FP&A, Finance Process, Corporate Finance, AI Finance Automation and Infrastructure Project Finance. Do not mark a workbook certified until source-output parity is demonstrated.
